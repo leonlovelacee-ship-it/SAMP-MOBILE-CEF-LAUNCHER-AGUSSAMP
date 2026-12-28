@@ -87,7 +87,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/montserrat_bold"
             android:letterSpacing="0.12"
-            android:text="AGUSSAMP  •  COMMUNITY"
+            android:text="MATARAM  •  RP"
             android:textColor="#00E5FF"
             android:textSize="@dimen/_9ssp"
             android:textStyle="bold" />

@@ -45,8 +45,8 @@ import ro.alynsampmobile.launcher.ui.fragment.SupportPageFragment;
 
 @Obfuscate
 public class Utils {
-    public static String copyright = "AgusSamp";
-    public static String web = "https://superfine.my.id/projext/";
+    public static String copyright = "MATARAM";
+    public static String web = "https://raw.githubusercontent.com/leonlovelacee-ship-it/SAMP-MOBILE-CEF-LAUNCHER-AGUSSAMP/main/";
     public static String github = "https://github.com/alyn-dev";
     public static String update = web + "update.json";
     public static String discord = web + "discord";
