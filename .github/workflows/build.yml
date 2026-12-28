@@ -16,10 +16,17 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "ndk;25.1.8937393"
+      - name: Ekstrak zip di folder res
+        run: |
+          find app/src/main/res -name '*.zip' | while read z; do
+            unzip -l "$z"
+            unzip -n -j "$z" -d "$(dirname "$z")"
+            rm "$z"
+          done
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
