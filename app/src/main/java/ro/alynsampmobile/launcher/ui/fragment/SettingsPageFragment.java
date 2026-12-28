@@ -186,8 +186,25 @@ public class SettingsPageFragment extends Fragment {
         try {
             File logFile = new File(requireContext().getExternalFilesDir(null) + "/logcat", "Alyn_SAMPMOBILE.log");
             String logContent = "";
+            if (!logFile.exists()) {
+                File[] list = new File(requireContext().getExternalFilesDir(null), "logcat")
+                        .listFiles((d, n) -> n.startsWith("client_"));
+                if (list != null) {
+                    for (File f : list) {
+                        if (!logFile.exists() || f.lastModified() > logFile.lastModified()) logFile = f;
+                    }
+                }
+            }
             if (logFile.exists()) {
-                logContent = Utils.readJSONFromFile(logFile);
+                StringBuilder sb = new StringBuilder();
+                try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(logFile))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        sb.append(line).append((char) 10);
+                        if (sb.length() > 30000) sb.delete(0, sb.length() - 30000);
+                    }
+                }
+                logContent = sb.toString();
             }
             final String logs = logContent;
 
