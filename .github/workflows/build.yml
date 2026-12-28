@@ -19,10 +19,16 @@ jobs:
       - name: Ekstrak zip di folder res
         run: |
           find app/src/main/res -name '*.zip' | while read z; do
-            unzip -l "$z"
             unzip -n -j "$z" -d "$(dirname "$z")"
             rm "$z"
           done
+      - name: Samakan huruf besar kecil
+        run: |
+          cd app/src/main/cpp/Alyn_SAMPMOBILE
+          ln -s Game game
+          ln -s Net net
+          ln -s encoding.h Deps/Encoding/include/Encoding.h
+          ln -s bass.h Deps/Bass/Bass.h
       - name: Build
         run: |
           chmod +x gradlew
